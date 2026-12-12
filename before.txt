@@ -1,0 +1,360 @@
+Первый запуск. Фрагменты вывода
+
+$ black --check --diff src tests
+error: cannot format src/ru/hse/client/AccountManager.py: cannot use --safe with this file; failed to parse source file AST: unindent does not match any outer indentation level (<unknown>, line 117)
+12 files would be reformatted, 4 files would be left unchanged, 1 file would fail to reformat.
+exit 123
+
+$ flake8 src --extend-ignore=CCR001
+src/ru/hse/client/AccountManager.py:117:75: E999 IndentationError: unindent does not match any outer indentation level
+exit 1
+
+$ pyrefly check
+ INFO 39 errors (1 warning)
+exit 1
+
+$ bandit -r src
+Files skipped (1):
+	src/ru/hse/client/AccountManager.py (syntax error while parsing AST from file)
+exit 1
+
+$ pytest -q --tb=short
+ERROR tests/ru/hse/client/TestServerClientSystem.py
+ERROR tests/ru/hse/client/TestServerlessAccountManagerAuth.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
+ERROR tests/ru/hse/client/TestServerlessClientIntegrationData.py
+4 errors in 0.21s
+exit 2
+
+После правки одного отступа в AccountManager.py
+
+$ black --check --diff src tests
+would reformat src/ru/hse/IAuthorizationSource.py
+would reformat src/ru/hse/IAccountDataSource.py
+would reformat src/ru/hse/Account.py
+would reformat src/ru/hse/OperationException.py
+would reformat src/ru/hse/OperationResponse.py
+would reformat src/ru/hse/client/ApiClient.py
+would reformat src/ru/hse/client/Client.py
+would reformat tests/ru/hse/client/TestServerClientSystem.py
+would reformat tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
+would reformat tests/ru/hse/client/TestServerlessAccountModuleData.py
+would reformat src/ru/hse/client/AccountManager.py
+would reformat tests/ru/hse/client/TestServerlessAccountManagerAuth.py
+would reformat tests/ru/hse/client/TestServerlessClientIntegrationData.py
+13 files would be reformatted, 3 files would be left unchanged.
+exit 1
+
+$ flake8 src --extend-ignore=CCR001
+src/ru/hse/Account.py:1:1: F401 'string' imported but unused
+src/ru/hse/Account.py:15:13: F821 undefined name 'random'
+src/ru/hse/Account.py:31:80: E501 line too long (81 > 79 characters)
+src/ru/hse/Account.py:40:80: E501 line too long (83 > 79 characters)
+src/ru/hse/Account.py:45:80: E501 line too long (82 > 79 characters)
+src/ru/hse/Account.py:47:80: E501 line too long (80 > 79 characters)
+src/ru/hse/Account.py:55:80: E501 line too long (80 > 79 characters)
+src/ru/hse/Account.py:65:80: E501 line too long (82 > 79 characters)
+src/ru/hse/Account.py:67:80: E501 line too long (80 > 79 characters)
+src/ru/hse/Account.py:86:80: E501 line too long (82 > 79 characters)
+src/ru/hse/Account.py:88:80: E501 line too long (80 > 79 characters)
+src/ru/hse/Account.py:91:37: W292 no newline at end of file
+src/ru/hse/IAccountDataSource.py:8:80: E501 line too long (86 > 79 characters)
+src/ru/hse/IAccountDataSource.py:12:80: E501 line too long (85 > 79 characters)
+src/ru/hse/IAccountDataSource.py:17:13: W292 no newline at end of file
+src/ru/hse/IAuthorizationSource.py:21:13: W292 no newline at end of file
+src/ru/hse/OperationException.py:9:34: W292 no newline at end of file
+src/ru/hse/OperationResponse.py:3:1: F401 'typing.Optional' imported but unused
+src/ru/hse/OperationResponse.py:3:1: F401 'typing.Union' imported but unused
+src/ru/hse/OperationResponse.py:5:1: F401 'javaobj' imported but unused
+src/ru/hse/OperationResponse.py:9:1: F401 'javaobj.v2.transformers.JavaInt' imported but unused
+src/ru/hse/OperationResponse.py:67:80: E501 line too long (93 > 79 characters)
+src/ru/hse/OperationResponse.py:69:80: E501 line too long (86 > 79 characters)
+src/ru/hse/OperationResponse.py:69:82: E203 whitespace before ':'
+src/ru/hse/OperationResponse.py:87:80: E501 line too long (81 > 79 characters)
+src/ru/hse/OperationResponse.py:130:1: E305 expected 2 blank lines after class or function definition, found 1
+src/ru/hse/OperationResponse.py:130:80: E501 line too long (102 > 79 characters)
+src/ru/hse/OperationResponse.py:131:80: E501 line too long (125 > 79 characters)
+src/ru/hse/OperationResponse.py:132:80: E501 line too long (103 > 79 characters)
+src/ru/hse/OperationResponse.py:133:80: E501 line too long (93 > 79 characters)
+src/ru/hse/OperationResponse.py:134:80: E501 line too long (107 > 79 characters)
+src/ru/hse/OperationResponse.py:135:80: E501 line too long (87 > 79 characters)
+src/ru/hse/OperationResponse.py:136:80: E501 line too long (89 > 79 characters)
+src/ru/hse/OperationResponse.py:137:80: E501 line too long (101 > 79 characters)
+src/ru/hse/OperationResponse.py:138:80: E501 line too long (107 > 79 characters)
+src/ru/hse/OperationResponse.py:139:80: E501 line too long (100 > 79 characters)
+src/ru/hse/OperationResponse.py:140:80: E501 line too long (105 > 79 characters)
+src/ru/hse/OperationResponse.py:140:106: W292 no newline at end of file
+src/ru/hse/client/AccountManager.py:1:1: F401 'atexit' imported but unused
+src/ru/hse/client/AccountManager.py:2:1: F401 'threading' imported but unused
+src/ru/hse/client/AccountManager.py:4:1: F401 'collections' imported but unused
+src/ru/hse/client/AccountManager.py:5:1: F401 'typing.Dict' imported but unused
+src/ru/hse/client/AccountManager.py:14:1: F811 redefinition of unused 'Lock' from line 3
+src/ru/hse/client/AccountManager.py:19:80: E501 line too long (93 > 79 characters)
+src/ru/hse/client/AccountManager.py:32:80: E501 line too long (87 > 79 characters)
+src/ru/hse/client/AccountManager.py:34:80: E501 line too long (97 > 79 characters)
+src/ru/hse/client/AccountManager.py:36:80: E501 line too long (93 > 79 characters)
+src/ru/hse/client/AccountManager.py:42:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:48:80: E501 line too long (120 > 79 characters)
+src/ru/hse/client/AccountManager.py:65:80: E501 line too long (115 > 79 characters)
+src/ru/hse/client/AccountManager.py:70:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:76:80: E501 line too long (153 > 79 characters)
+src/ru/hse/client/AccountManager.py:88:59: E225 missing whitespace around operator
+src/ru/hse/client/AccountManager.py:94:80: E501 line too long (115 > 79 characters)
+src/ru/hse/client/AccountManager.py:102:80: E501 line too long (82 > 79 characters)
+src/ru/hse/client/AccountManager.py:106:80: E501 line too long (86 > 79 characters)
+src/ru/hse/client/AccountManager.py:114:80: E501 line too long (102 > 79 characters)
+src/ru/hse/client/AccountManager.py:115:80: E501 line too long (90 > 79 characters)
+src/ru/hse/client/AccountManager.py:126:80: E501 line too long (86 > 79 characters)
+src/ru/hse/client/AccountManager.py:135:80: E501 line too long (102 > 79 characters)
+src/ru/hse/client/AccountManager.py:136:80: E501 line too long (90 > 79 characters)
+src/ru/hse/client/AccountManager.py:142:80: E501 line too long (98 > 79 characters)
+src/ru/hse/client/AccountManager.py:151:80: E501 line too long (98 > 79 characters)
+src/ru/hse/client/AccountManager.py:155:80: E501 line too long (112 > 79 characters)
+src/ru/hse/client/AccountManager.py:159:80: E501 line too long (109 > 79 characters)
+src/ru/hse/client/AccountManager.py:174:80: E501 line too long (121 > 79 characters)
+src/ru/hse/client/AccountManager.py:183:80: E501 line too long (84 > 79 characters)
+src/ru/hse/client/ApiClient.py:1:1: F401 'contextlib.closing' imported but unused
+src/ru/hse/client/ApiClient.py:2:1: F401 'urllib.parse.urlencode' imported but unused
+src/ru/hse/client/ApiClient.py:16:80: E501 line too long (86 > 79 characters)
+src/ru/hse/client/ApiClient.py:17:80: E501 line too long (84 > 79 characters)
+src/ru/hse/client/ApiClient.py:31:16: F821 undefined name 'timeout'
+src/ru/hse/client/ApiClient.py:36:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:41:5: E303 too many blank lines (2)
+src/ru/hse/client/ApiClient.py:58:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:69:80: E501 line too long (111 > 79 characters)
+src/ru/hse/client/ApiClient.py:73:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:89:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:95:1: W293 blank line contains whitespace
+src/ru/hse/client/ApiClient.py:114:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:134:80: E501 line too long (81 > 79 characters)
+src/ru/hse/client/ApiClient.py:136:80: W292 no newline at end of file
+src/ru/hse/client/Client.py:11:80: E501 line too long (83 > 79 characters)
+src/ru/hse/client/Client.py:103:28: W292 no newline at end of file
+
+exit 1
+
+$ flake8 src --select=CCR001 --max-cognitive-complexity=7
+src/ru/hse/Account.py:25:5: CCR001 Cognitive complexity is too high (11 > 7)
+src/ru/hse/Account.py:49:5: CCR001 Cognitive complexity is too high (8 > 7)
+src/ru/hse/Account.py:69:5: CCR001 Cognitive complexity is too high (9 > 7)
+src/ru/hse/OperationResponse.py:56:5: CCR001 Cognitive complexity is too high (8 > 7)
+
+exit 1
+
+$ pyrefly check
+ INFO Checking project configured at `./pyrefly.toml`
+ERROR Could not find name `random` [unknown-name]
+  --> src/ru/hse/Account.py:15:13
+   |
+15 |         r = random.Random(hash(login))
+   |             ^^^^^^
+ERROR Cannot set item in `list[None]` [unsupported-operation]
+  --> src/ru/hse/Account.py:17:13
+   |
+17 |             self._private_key[i] = f"{r.getrandbits(64)} {r.random()}"
+   |             ^^^^^^^^^^^^^^^^^^^^
+  No matching overload found for function `list.__setitem__` called with arguments: (int, str)
+  Possible overloads:
+    (key: SupportsIndex, value: None, /) -> None [closest match]
+    (key: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], value: Iterable[None], /) -> None
+  Argument `str` is not assignable to parameter `value` with type `None` in function `list.__setitem__`
+ERROR Expected a callable, got `str` [not-callable]
+   --> src/ru/hse/OperationResponse.py:103:20
+    |
+103 |             return sb()
+    |                    ^^
+ERROR Instance method `helper_function` must accept the instance as its first positional parameter [bad-function-definition]
+   --> src/ru/hse/OperationResponse.py:114:9
+    |
+114 |     def helper_function():
+    |         ^^^^^^^^^^^^^^^
+ERROR Argument `str | None` is not assignable to parameter `password` with type `str` in function `AccountManager.call_register` [bad-argument-type]
+  --> src/ru/hse/client/AccountManager.py:52:50
+   |
+52 |             response = self.call_register(login, hashed)
+   |                                                  ^^^^^^
+  The declared type does not allow `None`. Consider narrowing the value with an `is not None` check.
+ERROR Expected 1 positional argument, got 2 in function `ru.hse.OperationException.OperationException.__init__` [bad-argument-count]
+  --> src/ru/hse/client/AccountManager.py:65:106
+   |
+65 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                                                                                                          ^^^^^^^^
+ERROR Argument `str | None` is not assignable to parameter `password` with type `str` in function `AccountManager.call_login` [bad-argument-type]
+  --> src/ru/hse/client/AccountManager.py:80:47
+   |
+80 |             response = self.call_login(login, hashed)
+   |                                               ^^^^^^
+  The declared type does not allow `None`. Consider narrowing the value with an `is not None` check.
+ERROR Expected 1 positional argument, got 2 in function `ru.hse.OperationException.OperationException.__init__` [bad-argument-count]
+  --> src/ru/hse/client/AccountManager.py:94:106
+   |
+94 |                         self.register_exception(OperationException(OperationResponse.INCORRECT_RESPONSE, response))
+   |                                                                                                          ^^^^^^^^
+ERROR Argument `Unknown | None` is not assignable to parameter `active_session` with type `int` in function `ru.hse.IAuthorizationSource.IAuthorizationSource.logout` [bad-argument-type]
+   --> src/ru/hse/client/AccountManager.py:142:70
+    |
+142 |         response = self.server_auth_data.logout(account.get_login(), account.get_active_session())
+    |                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  The declared type does not allow `None`. Consider narrowing the value with an `is not None` check.
+ERROR Missing argument `resp` in function `ru.hse.OperationException.OperationException.__init__` [missing-argument]
+   --> src/ru/hse/client/AccountManager.py:174:63
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ERROR Unexpected keyword argument `code` in function `ru.hse.OperationException.OperationException.__init__` [unexpected-keyword]
+   --> src/ru/hse/client/AccountManager.py:174:64
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                                ^^^^
+ERROR Unexpected keyword argument `body` in function `ru.hse.OperationException.OperationException.__init__` [unexpected-keyword]
+   --> src/ru/hse/client/AccountManager.py:174:107
+    |
+174 |                     self.register_exception(OperationException(code=OperationResponse.INCORRECT_RESPONSE, body=response))
+    |                                                                                                           ^^^^
+ WARN Cannot find type stubs for module `requests` [untyped-import]
+ --> src/ru/hse/client/ApiClient.py:5:8
+  |
+5 | import requests
+  |        ^^^^^^^^
+  Hint: install the `types-requests` package
+ERROR Could not find name `timeout` [unknown-name]
+  --> src/ru/hse/client/ApiClient.py:31:16
+   |
+31 |             if timeout == -999:
+   |                ^^^^^^^
+ERROR Argument `Literal['5']` is not assignable to parameter `seconds` with type `SupportsIndex | float` in function `time.sleep` [bad-argument-type]
+  --> src/ru/hse/client/ApiClient.py:33:28
+   |
+33 |                 time.sleep("5")
+   |                            ^^^
+  Protocol `SupportsIndex` requires attribute `__index__`
+ERROR Class member `ApiClient.deposit` overrides parent class `IAccountDataSource` in an inconsistent manner [bad-override-param-name]
+  --> src/ru/hse/client/ApiClient.py:41:9
+   |
+41 |     def deposit(self, login, session, amount):
+   |         ^^^^^^^
+  Got parameter name `amount`, expected `balance`
+ERROR Cannot index into `Collection[OperationException]` [bad-index]
+  --> src/ru/hse/client/Client.py:23:19
+   |
+23 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Object of class `Collection` has no attribute `__getitem__`
+ERROR Cannot index into `Collection[OperationException]` [bad-index]
+  --> src/ru/hse/client/Client.py:40:19
+   |
+40 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Object of class `Collection` has no attribute `__getitem__`
+ERROR Cannot index into `Collection[OperationException]` [bad-index]
+  --> src/ru/hse/client/Client.py:58:19
+   |
+58 |             exs = self.account_manager.get_exceptions()[size:]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Object of class `Collection` has no attribute `__getitem__`
+ INFO 18 errors (1 warning)
+
+exit 1
+
+$ vulture src
+src/ru/hse/Account.py:60: unreachable code after 'return' (100% confidence)
+src/ru/hse/client/AccountManager.py:1: unused import 'atexit' (90% confidence)
+src/ru/hse/client/AccountManager.py:5: unused import 'Dict' (90% confidence)
+src/ru/hse/client/ApiClient.py:1: unused import 'closing' (90% confidence)
+src/ru/hse/client/ApiClient.py:2: unused import 'urlencode' (90% confidence)
+src/ru/hse/client/ApiClient.py:93: unused method 'ping_server' (60% confidence)
+src/ru/hse/client/ApiClient.py:96: unused method 'ping' (60% confidence)
+src/ru/hse/client/ApiClient.py:96: unused variable 'retry_count' (100% confidence)
+src/ru/hse/client/Client.py:7: unused class 'Client' (60% confidence)
+src/ru/hse/client/Client.py:16: unused method 'get_account_manager' (60% confidence)
+src/ru/hse/IAuthorizationSource.py:19: unused method 'ping' (60% confidence)
+src/ru/hse/IAuthorizationSource.py:20: unused variable 'retry_count' (100% confidence)
+src/ru/hse/OperationResponse.py:3: unused import 'Union' (90% confidence)
+src/ru/hse/OperationResponse.py:5: unused import 'javaobj' (90% confidence)
+src/ru/hse/OperationResponse.py:9: unused import 'JavaInt' (90% confidence)
+src/ru/hse/OperationResponse.py:28: unused variable 'ACCOUNT_MANAGER_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:29: unused variable 'NO_USER_INCORRECT_PASSWORD_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:30: unused variable 'UNDEFINED_ERROR_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:33: unused variable 'SUCCEED_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:34: unused variable 'NO_MONEY_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:35: unused variable 'ENCODING_ERROR_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:36: unused variable 'ALREADY_INITIATED_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:37: unused variable 'NULL_ARGUMENT_EXCEPTION' (60% confidence)
+src/ru/hse/OperationResponse.py:70: unsatisfiable 'if' condition (100% confidence)
+src/ru/hse/OperationResponse.py:114: unused function 'helper_function' (60% confidence)
+src/ru/hse/OperationResponse.py:117: unreachable code after 'return' (100% confidence)
+src/ru/hse/OperationResponse.py:130: unused attribute 'ACCOUNT_MANAGER_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:131: unused attribute 'NO_USER_INCORRECT_PASSWORD_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:132: unused attribute 'UNDEFINED_ERROR_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:135: unused attribute 'SUCCEED_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:136: unused attribute 'NO_MONEY_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:137: unused attribute 'ENCODING_ERROR_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:138: unused attribute 'ALREADY_INITIATED_RESPONSE' (60% confidence)
+src/ru/hse/OperationResponse.py:139: unused attribute 'NULL_ARGUMENT_EXCEPTION' (60% confidence)
+
+exit 3
+
+$ bandit -r src
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Location: src/ru/hse/Account.py:15:12
+>> Issue: [B403:blacklist] Consider possible security implications associated with pickle module.
+   Location: src/ru/hse/OperationResponse.py:2:0
+>> Issue: [B107:hardcoded_password_default] Possible hardcoded password: ''
+   Location: src/ru/hse/client/AccountManager.py:29:4
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Location: src/ru/hse/client/AccountManager.py:98:8
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Location: src/ru/hse/client/AccountManager.py:118:8
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Location: src/ru/hse/client/AccountManager.py:139:8
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Location: src/ru/hse/client/ApiClient.py:4:0
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:25:23
+>> Issue: [B501:request_with_no_cert_validation] Call to requests with verify=False disabling SSL certificate checks, security issue.
+   Location: src/ru/hse/client/ApiClient.py:53:23
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:49:23
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:69:23
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:81:23
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Location: src/ru/hse/client/ApiClient.py:94:15
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Location: src/ru/hse/client/ApiClient.py:97:15
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:105:23
+>> Issue: [B113:request_without_timeout] Call to requests without timeout
+   Location: src/ru/hse/client/ApiClient.py:125:23
+Files skipped (0):
+exit 1
+
+Отдельная проверка исходных тестов. По одному примеру каждого вида
+
+$ vulture tests
+tests/ru/hse/client/TestServerClientSystem.py:24: unused method 'server_for_tests' (60% confidence)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:21: unused variable 'encoded_password' (60% confidence)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:26: unused attribute 'return_value' (60% confidence)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:43: unused variable 'encodedIncorrect' (60% confidence)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:105: unused attribute 'side_effect' (60% confidence)
+tests/ru/hse/client/TestServerlessAccountManagerAuth.py:212: unused variable 'manager' (60% confidence)
+tests/ru/hse/client/TestServerlessClientIntegrationAuth.py:148: unused attribute 'activeSession' (60% confidence)
+exit 3
+
+$ bandit -r tests
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Location: tests/ru/hse/client/TestServerClientSystem.py:5:0
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Location: tests/ru/hse/client/TestServerClientSystem.py:35:18
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Location: tests/ru/hse/client/TestServerClientSystem.py:35:18
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Location: tests/ru/hse/client/TestServerClientSystem.py:53:8
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Location: tests/ru/hse/client/TestServerClientSystem.py:73:21
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Location: tests/ru/hse/client/TestServerClientSystem.py:80:8
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'somePassword'
+   Location: tests/ru/hse/client/TestServerlessAccountManagerAuth.py:20:27
+exit 1
